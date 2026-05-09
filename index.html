@@ -1,0 +1,1176 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Emmanuel Trades — Cinematic</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050710;--bg2:#07090f;--bg3:#09091a;
+  --s1:#0c0e1c;--s2:#10122a;--s3:#14162e;
+  --b1:#1a1c2e;--b2:#22253a;--b3:#2a2e46;
+  --gold:#f0b429;--gold2:#fcd34d;--gold3:#fef08a;
+  --green:#089981;--green2:#26a69a;--green3:#4ecb71;
+  --red:#f23645;--red2:#ef5350;
+  --blue:#5b8dee;--blue2:#93c5fd;
+  --purple:#a78bfa;--orange:#fb923c;
+  --txt:#e2e4f0;--txt2:#8890a8;--txt3:#3e4260;
+  --r1:6px;--r2:10px;--r3:14px;--r4:18px;--r5:24px;--rf:9999px;
+  --ease:cubic-bezier(.25,.46,.45,.94);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none;line-height:1.6}
+
+/* ─── M01 CURSOR ─── */
+#cur{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s,opacity .2s;top:0;left:0}
+#cur-ring{position:fixed;width:38px;height:38px;border:1px solid rgba(240,180,41,.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s;top:0;left:0}
+body:has(button:hover,.clickable:hover,a:hover) #cur{width:20px;height:20px;background:var(--gold2)}
+body:has(button:hover,.clickable:hover,a:hover) #cur-ring{width:58px;height:58px;opacity:.5}
+
+/* ─── M02 AMBIENT ─── */
+.amb{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(130px);animation:orbDrift 22s ease-in-out infinite}
+.o1{width:700px;height:700px;background:var(--gold);top:-250px;left:-200px;opacity:.04;animation-delay:0s}
+.o2{width:500px;height:500px;background:var(--purple);bottom:-150px;right:-100px;opacity:.05;animation-delay:-8s}
+.o3{width:360px;height:360px;background:var(--green);top:35%;left:50%;opacity:.035;animation-delay:-15s}
+@keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(55px,-45px) scale(1.08)}70%{transform:translate(-35px,55px) scale(.94)}}
+
+/* ─── M30 SCROLL PROGRESS ─── */
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--green));z-index:300;width:0%;transition:width .08s linear}
+
+/* ─── M03 NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 0;transition:all .4s}
+nav.sc{background:rgba(5,7,16,.88);backdrop-filter:blur(28px);border-bottom:1px solid var(--b1)}
+.nav-i{max-width:1340px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.05rem;font-weight:800;letter-spacing:-.025em;color:var(--txt);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pd 2s ease infinite}
+@keyframes pd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{font-size:.8rem;color:var(--txt2);text-decoration:none;letter-spacing:.025em;transition:color .2s;font-weight:500}
+.nav-links a:hover{color:var(--txt)}
+.nav-pill{background:var(--gold);color:#000;font-size:.73rem;font-weight:800;padding:8px 20px;border-radius:var(--rf);border:none;cursor:none;letter-spacing:.05em;text-transform:uppercase;transition:all .2s var(--spring);font-family:'Outfit',sans-serif}
+.nav-pill:hover{background:var(--gold2);transform:scale(1.05);box-shadow:0 4px 22px rgba(240,180,41,.35)}
+
+/* ─── HAMBURGER MENU ─── */
+.hamburger{display:none;background:none;border:none;cursor:none;padding:6px;flex-direction:column;gap:5px;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;transition:background .2s}
+.hamburger:hover{background:var(--s2)}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt);border-radius:2px;transition:all .3s var(--ease);transform-origin:center}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--gold)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--gold)}
+
+/* ─── M04 HERO ─── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 60px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse at 45% 38%,black 5%,transparent 72%)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(240,180,41,.06);border:1px solid rgba(240,180,41,.16);border-radius:var(--rf);padding:5px 14px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;animation:fadeUp .8s var(--ease) both}
+.hero-h1{font-size:clamp(3rem,8.5vw,7.5rem);font-weight:900;letter-spacing:-.05em;line-height:.9;animation:fadeUp .85s var(--ease) .1s both}
+.hero-h1 .outline{color:transparent;-webkit-text-stroke:1.5px rgba(240,180,41,.28)}
+.hero-h1 .gold{background:linear-gradient(130deg,var(--gold) 0%,var(--gold2) 50%,var(--gold) 100%);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradShift 5s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0%}50%{background-position:100%}}
+.hero-desc{font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--txt2);max-width:480px;margin:22px 0 36px;line-height:1.85;font-weight:300;animation:fadeUp .85s var(--ease) .2s both}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .85s var(--ease) .3s both}
+.btn-gold{background:var(--gold);color:#000;font-weight:800;font-size:.85rem;padding:13px 28px;border-radius:var(--rf);border:none;cursor:none;transition:all .25s var(--spring);box-shadow:0 6px 30px rgba(240,180,41,.22);font-family:'Outfit',sans-serif;letter-spacing:.02em}
+.btn-gold:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 40px rgba(240,180,41,.38)}
+.btn-ghost{background:transparent;color:var(--txt);font-size:.85rem;padding:13px 28px;border-radius:var(--rf);border:1px solid var(--b2);cursor:none;transition:all .25s;font-family:'Outfit',sans-serif;font-weight:500}
+.btn-ghost:hover{background:var(--s2);border-color:var(--b3)}
+
+/* ─── M07 HERO FLOATS (Glassmorphism) ─── */
+.hero-floats{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:300px;pointer-events:none}
+.hf{position:absolute;background:rgba(12,14,28,.82);border:1px solid rgba(255,255,255,.07);border-radius:var(--r3);padding:16px 18px;backdrop-filter:blur(18px)}
+.hf1{top:-100px;right:80px;width:175px;animation:fY 6.5s ease-in-out infinite}
+.hf2{top:70px;right:0;width:155px;animation:fY 8.5s ease-in-out infinite .7s}
+.hf3{top:240px;right:65px;width:168px;animation:fY 7.5s ease-in-out infinite 1.3s}
+@keyframes fY{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.hf-label{font-size:.6rem;color:var(--txt3);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.hf-val{font-size:1.25rem;font-weight:900;letter-spacing:-.03em;margin-top:4px}
+.hf-sparkline{display:flex;align-items:flex-end;gap:2px;height:20px;margin-top:8px}
+.hf-sparkline span{flex:1;border-radius:2px;transition:height .3s}
+
+/* ─── M05 TICKER ─── */
+.ticker{border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);padding:11px 0;overflow:hidden;background:rgba(7,9,15,.95)}
+.t-track{display:flex;animation:tScroll 30s linear infinite;white-space:nowrap}
+.t-item{display:inline-flex;align-items:center;gap:10px;padding:0 28px;font-size:.7rem;color:var(--txt3);letter-spacing:.09em;text-transform:uppercase;flex-shrink:0}
+.t-dot{width:3px;height:3px;border-radius:50%;background:var(--gold)}
+.t-item .pos{color:var(--green);font-weight:700}
+.t-item .neg{color:var(--red);font-weight:700}
+@keyframes tScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── LAYOUT ─── */
+.page{position:relative;z-index:1}
+.container{max-width:1340px;margin:0 auto;padding:0 28px}
+section{padding:68px 0}
+.sec-lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+.sec-title{font-size:clamp(1.9rem,4vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.08;margin-bottom:12px}
+.sec-sub{font-size:.92rem;color:var(--txt2);line-height:1.8;max-width:540px}
+.grad-gold{background:linear-gradient(130deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-cool{background:linear-gradient(130deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-green{background:linear-gradient(130deg,var(--green),var(--green2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ─── M06 BENTO STATS ─── */
+.bento-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.b-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r4);padding:24px 22px;position:relative;overflow:hidden;transition:all .3s var(--ease);cursor:default}
+.b-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(240,180,41,.045),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.b-card:hover::after{opacity:1}
+.b-card:hover{border-color:rgba(240,180,41,.18);transform:translateY(-2px);box-shadow:0 16px 48px rgba(0,0,0,.55)}
+.b-card:nth-child(1){border-left:2.5px solid var(--gold)}
+.b-card:nth-child(2){border-left:2.5px solid var(--blue)}
+.b-card:nth-child(3){border-left:2.5px solid var(--green)}
+.b-card:nth-child(4){border-left:2.5px solid var(--purple)}
+.b-icon{font-size:1.5rem;margin-bottom:10px}
+.b-lbl{font-size:.64rem;color:var(--txt3);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.b-val{font-size:2.9rem;font-weight:900;letter-spacing:-.06em;color:var(--txt);line-height:1}
+.b-sub{font-size:.74rem;color:var(--txt3);margin-top:5px}
+.b-change{font-size:.72rem;font-weight:700;margin-top:8px;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--rf)}
+.b-change.up{color:var(--green);background:rgba(8,153,129,.1)}
+.b-change.down{color:var(--red);background:rgba(242,54,69,.1)}
+
+/* ─── M09 STATS ROW ─── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b1);border-radius:var(--r4);overflow:hidden;margin-bottom:3rem}
+.stat-cell{background:var(--s1);padding:36px 28px;text-align:center;transition:background .3s;position:relative;overflow:hidden}
+.stat-cell:hover{background:var(--s2)}
+.stat-cell::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:50%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
+.stat-cell:hover::before{opacity:.6}
+.stat-num{font-size:clamp(2.2rem,4vw,3rem);font-weight:900;letter-spacing:-.05em;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:.7rem;color:var(--txt3);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;font-weight:600}
+
+/* ─── TABS ─── */
+.tab-bar{display:flex;gap:0;border-bottom:1px solid var(--b1);overflow-x:auto;scrollbar-width:none}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{background:transparent;border:none;color:var(--txt3);font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;padding:14px 22px;cursor:none;border-bottom:2px solid transparent;transition:all .25s;white-space:nowrap;letter-spacing:.025em}
+.tab-btn:hover{color:var(--txt2)}
+.tab-btn.on{color:var(--gold);border-bottom-color:var(--gold)}
+.tab-pane{display:none;animation:fadeUp .35s var(--ease)}
+.tab-pane.on{display:block}
+
+/* ─── M08 PATTERN CARDS ─── */
+.pat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:18px}
+.pat-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r5);overflow:hidden;transition:all .35s var(--ease)}
+.pat-card:hover{border-color:rgba(240,180,41,.2);transform:translateY(-4px);box-shadow:0 24px 64px rgba(0,0,0,.55),0 0 40px rgba(240,180,41,.04)}
+.pat-hdr{padding:18px 20px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pat-title{font-size:1.05rem;font-weight:700;letter-spacing:-.02em}
+.pat-dir{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:var(--rf);border:1px solid;flex-shrink:0}
+.dir-bull{color:var(--green);border-color:rgba(8,153,129,.3);background:rgba(8,153,129,.08)}
+.dir-bear{color:var(--red);border-color:rgba(242,54,69,.3);background:rgba(242,54,69,.08)}
+.dir-neutral{color:var(--gold);border-color:rgba(240,180,41,.3);background:rgba(240,180,41,.08)}
+.dir-scalp{color:var(--blue);border-color:rgba(91,141,238,.3);background:rgba(91,141,238,.08)}
+.pat-desc{padding:10px 20px 0;font-size:.8rem;color:var(--txt2);line-height:1.65}
+.chart-area{padding:12px 16px;background:var(--bg)}
+.pat-chart{width:100%;border-radius:var(--r2);overflow:hidden;display:block}
+.pat-specs{padding:12px 20px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spec{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r2);padding:10px 12px}
+.spec-lbl{font-size:.6rem;color:var(--txt3);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:3px}
+.spec-val{font-size:.8rem;color:var(--txt);line-height:1.4}
+.pat-foot{padding:0 20px 18px;display:flex;gap:7px;flex-wrap:wrap}
+
+/* ─── TAGS ─── */
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--rf);font-size:.67rem;font-weight:700;letter-spacing:.04em;border:1px solid transparent;cursor:none}
+.tg{background:rgba(240,180,41,.08);color:var(--gold);border-color:rgba(240,180,41,.2)}
+.tgn{background:rgba(8,153,129,.08);color:var(--green);border-color:rgba(8,153,129,.2)}
+.tr{background:rgba(242,54,69,.08);color:var(--red);border-color:rgba(242,54,69,.2)}
+.tb{background:rgba(91,141,238,.08);color:var(--blue);border-color:rgba(91,141,238,.2)}
+.tp{background:rgba(167,139,250,.08);color:var(--purple);border-color:rgba(167,139,250,.2)}
+.tx{background:var(--s2);color:var(--txt2);border-color:var(--b2)}
+
+/* ─── ALERT ─── */
+.alert{padding:13px 17px;border-radius:var(--r3);font-size:.84rem;border-left:3px solid;line-height:1.7}
+.a-info{background:rgba(91,141,238,.06);border-left-color:var(--blue);color:var(--txt2)}
+.a-gold{background:rgba(240,180,41,.06);border-left-color:var(--gold);color:var(--txt2)}
+.a-green{background:rgba(8,153,129,.06);border-left-color:var(--green);color:var(--txt2)}
+.a-red{background:rgba(242,54,69,.06);border-left-color:var(--red);color:var(--txt2)}
+.alert strong{color:var(--txt)}
+
+/* ─── M27 INDICATORS LIST ─── */
+.ind-list{display:flex;flex-direction:column;gap:10px}
+.ind-item{display:flex;align-items:flex-start;gap:14px;padding:14px 17px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r3);transition:all .25s}
+.ind-item:hover{border-color:rgba(240,180,41,.18);background:var(--s3)}
+.ind-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.ind-name{font-size:.88rem;font-weight:700;margin-bottom:3px}
+.ind-desc{font-size:.78rem;color:var(--txt2);line-height:1.55}
+.tf-block{background:linear-gradient(135deg,rgba(91,141,238,.07),rgba(167,139,250,.04));border:1px solid rgba(91,141,238,.13);border-radius:var(--r3);padding:20px 22px;margin-top:18px}
+.tf-block h3{font-size:.95rem;font-weight:700;color:var(--blue);margin-bottom:13px}
+.tf-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px;font-size:.84rem;color:var(--txt2)}
+.tf-row:last-child{margin-bottom:0}
+.tf-badge{background:rgba(91,141,238,.12);color:var(--blue);font-size:.67rem;font-weight:800;padding:3px 9px;border-radius:var(--rf);flex-shrink:0;margin-top:2px;letter-spacing:.05em}
+
+/* ─── M15 RISK CALCULATOR ─── */
+.calc-wrap{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r5);padding:32px}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px;margin-bottom:15px}
+.fgrp{display:flex;flex-direction:column;gap:6px}
+.fgrp label{font-size:.72rem;font-weight:700;color:var(--txt2);letter-spacing:.06em;text-transform:uppercase}
+.fgrp input{background:var(--bg3);border:1px solid var(--b2);border-radius:var(--r2);padding:11px 14px;color:var(--txt);font-family:'Outfit',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.fgrp input:focus{border-color:rgba(240,180,41,.38);box-shadow:0 0 0 3px rgba(240,180,41,.06)}
+.fgrp input::placeholder{color:var(--txt3)}
+.calc-btns{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.res-box{background:linear-gradient(135deg,rgba(240,180,41,.05),rgba(8,153,129,.03));border:1px solid rgba(240,180,41,.14);border-radius:var(--r4);padding:24px;margin-top:18px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:20px}
+.res-lbl{font-size:.64rem;color:var(--txt3);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:6px}
+.res-num{font-size:1.9rem;font-weight:900;letter-spacing:-.04em}
+.res-sub{font-size:.72rem;color:var(--txt3);margin-top:4px}
+
+/* ─── M14 CURRICULUM CARDS ─── */
+.cur-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:13px}
+.cur-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r4);padding:22px;transition:all .3s var(--ease);position:relative;overflow:hidden;cursor:default}
+.cur-card:hover{transform:translateY(-3px);border-color:rgba(240,180,41,.18);box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.cur-card::before{content:'';position:absolute;top:0;right:0;width:56px;height:56px;background:radial-gradient(circle,rgba(240,180,41,.055),transparent 70%);pointer-events:none}
+.cur-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--r2);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-weight:900;font-size:.78rem;margin-bottom:12px}
+.cur-title{font-size:.93rem;font-weight:700;letter-spacing:-.01em;margin-bottom:5px}
+.cur-desc{font-size:.78rem;color:var(--txt2);line-height:1.6}
+.prog-bar{height:2.5px;background:var(--s3);border-radius:var(--rf);overflow:hidden;margin-top:14px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.prog-fill.go{transform:scaleX(1)}
+
+/* ─── M18 STEP PATH ─── */
+.step-path{display:flex;flex-direction:column;gap:9px}
+.step-item{display:flex;align-items:flex-start;gap:15px;padding:15px 17px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--r3);cursor:none;transition:all .25s var(--ease)}
+.step-item:hover{border-color:rgba(240,180,41,.18);background:var(--s2)}
+.step-item.done{border-color:rgba(8,153,129,.22);background:rgba(8,153,129,.04)}
+.step-item.done .step-title{color:var(--txt2);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.18)}
+.step-num{width:31px;height:31px;border-radius:50%;border:1.5px solid var(--b2);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;transition:all .25s var(--spring);color:var(--txt3)}
+.step-item.done .step-num{background:var(--green);border-color:var(--green);color:#000;font-size:.9rem}
+.step-title{font-size:.88rem;font-weight:700;margin-bottom:3px}
+.step-desc{font-size:.76rem;color:var(--txt2);line-height:1.55}
+
+/* ─── M13 AVATAR STACK ─── */
+.av-stack{display:flex;align-items:center}
+.av{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);margin-left:-9px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#000;transition:transform .2s var(--spring);position:relative;flex-shrink:0}
+.av:first-child{margin-left:0}
+.av-stack:hover .av{transform:translateX(-3px)}
+.av-stack:hover .av:hover{transform:translateX(-3px) translateY(-5px) scale(1.15);z-index:10}
+.av-count{margin-left:12px;font-size:.78rem;color:var(--txt2)}
+
+/* ─── M17 TOAST ─── */
+.toast-stack{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.toast{display:flex;align-items:flex-start;gap:12px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r3);padding:13px 15px;position:relative;overflow:hidden;animation:fadeUp .4s var(--ease) both}
+.toast::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:2px}
+.toast.s::before{background:var(--green)}.toast.e::before{background:var(--red)}.toast.i::before{background:var(--blue)}.toast.w::before{background:var(--gold)}
+.toast-icon{font-size:.95rem;flex-shrink:0;margin-top:1px}
+.toast-title{font-size:.82rem;font-weight:700;margin-bottom:2px}
+.toast-msg{font-size:.75rem;color:var(--txt2);line-height:1.5}
+.toast-time{font-size:.68rem;color:var(--txt3);margin-left:auto;flex-shrink:0}
+
+/* ─── M11 PROGRESS SKILLS ─── */
+.skill-list{display:flex;flex-direction:column;gap:16px}
+.skill-item .sk-head{display:flex;justify-content:space-between;margin-bottom:7px}
+.sk-name{font-size:.84rem;font-weight:600}
+.sk-pct{font-size:.78rem;color:var(--gold);font-weight:700}
+.sk-track{height:4px;background:var(--s3);border-radius:var(--rf);overflow:hidden}
+.sk-fill{height:100%;border-radius:var(--rf);background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:left;transform:scaleX(0);transition:transform 1.3s var(--ease)}
+.sk-fill.go{transform:scaleX(1)}
+
+/* ─── M10 TIMELINE ─── */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,transparent,var(--b2) 20%,var(--gold) 60%,var(--b2) 90%,transparent)}
+.tl-item{position:relative;padding-bottom:30px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-32px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--b2);transition:all .3s var(--spring)}
+.tl-item:hover::before{border-color:var(--gold);background:var(--gold);transform:scale(1.3)}
+.tl-date{font-size:.68rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+.tl-name{font-size:.92rem;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.tl-desc{font-size:.78rem;color:var(--txt2);line-height:1.6}
+
+/* ─── M25 ACCORDION ─── */
+.acc{display:flex;flex-direction:column;gap:2px}
+.acc-item{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r3);overflow:hidden;transition:border-color .2s}
+.acc-item.open{border-color:rgba(240,180,41,.18)}
+.acc-trig{width:100%;background:none;border:none;color:var(--txt);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;cursor:none;text-align:left;font-family:'Outfit',sans-serif;font-size:.87rem;font-weight:600;letter-spacing:-.01em;transition:background .2s}
+.acc-trig:hover{background:var(--s2)}
+.acc-icon{font-size:.95rem;color:var(--txt3);transition:transform .3s var(--ease);flex-shrink:0}
+.acc-item.open .acc-icon{transform:rotate(45deg);color:var(--gold)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.acc-item.open .acc-body{max-height:180px}
+.acc-content{padding:0 20px 18px;font-size:.83rem;color:var(--txt2);line-height:1.72;border-top:1px solid var(--b1);padding-top:14px}
+
+/* ─── M24 GLOW BORDER ─── */
+.glow-wrap{position:relative;border-radius:var(--r5);overflow:hidden}
+.glow-wrap::before{content:'';position:absolute;inset:-2px;background:conic-gradient(from var(--ang,0deg),transparent 68%,var(--gold) 78%,var(--gold2) 82%,transparent 92%);animation:bSpin 4.5s linear infinite;z-index:0;border-radius:inherit}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes bSpin{to{--ang:360deg}}
+.glow-inner{position:relative;z-index:1;background:var(--s1);border-radius:calc(var(--r5) - 2px)}
+
+/* ─── M21 CTA ─── */
+.cta-banner{padding:64px 44px;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;top:-140px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(240,180,41,.065),transparent 68%);pointer-events:none}
+.cta-title{font-size:clamp(1.7rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;margin-bottom:11px;position:relative}
+.cta-sub{font-size:.92rem;color:var(--txt2);margin-bottom:30px;position:relative}
+
+/* ─── M22 SPLIT TEXT ─── */
+.split-text .word{display:inline-block;overflow:hidden;vertical-align:top;margin-right:.25em}
+.split-text .word span{display:inline-block;transform:translateY(100%);animation:wRev .7s var(--ease) both}
+@keyframes wRev{to{transform:translateY(0)}}
+
+/* ─── CHART CARD ─── */
+.chart-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r5);padding:24px;margin-bottom:18px}
+.chart-card h3{font-size:1rem;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+
+/* ─── M28 SCROLL REVEAL ─── */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rev.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ─── M19 TABLE ─── */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);font-weight:700;padding:0 0 14px;border-bottom:1px solid var(--b1)}
+.data-table td{padding:13px 0;border-bottom:1px solid var(--b1);font-size:.83rem;color:var(--txt2);vertical-align:middle;transition:color .2s}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{color:var(--txt)}
+.td-bold{font-weight:700;color:var(--txt)!important}
+
+/* ─── M29 FOOTER ─── */
+footer{border-top:1px solid var(--b1);padding:52px 0 32px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-brand p{font-size:.8rem;color:var(--txt3);line-height:1.75;max-width:235px;margin-top:10px}
+.foot-col h4{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);font-weight:700;margin-bottom:14px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-links a{font-size:.8rem;color:var(--txt2);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--txt)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid var(--b1)}
+.foot-copy{font-size:.73rem;color:var(--txt3)}
+.social-row{display:flex;gap:9px}
+.soc-btn{width:34px;height:34px;border-radius:var(--r2);background:var(--s1);border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;color:var(--txt2);font-size:.82rem;text-decoration:none;cursor:none;transition:all .2s}
+.soc-btn:hover{background:var(--s2);color:var(--txt);border-color:var(--b2)}
+
+/* ─── MISC UTILS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--b1),transparent)}
+.muted{color:var(--txt2)}.flex-row{display:flex;gap:10px;flex-wrap:wrap}
+.mt-4{margin-top:4px}.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-20{margin-top:20px}.mt-24{margin-top:24px}.mt-32{margin-top:32px}.mt-40{margin-top:40px}
+.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}.mb-20{margin-bottom:20px}.mb-24{margin-bottom:24px}.mb-32{margin-bottom:32px}.mb-40{margin-bottom:40px}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){.bento-4{grid-template-columns:repeat(2,1fr)}.stats-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.hero-floats{display:none}.foot-grid{grid-template-columns:1fr 1fr}.pat-grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .bento-4{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;gap:14px}
+  .pat-specs{grid-template-columns:1fr}
+  .res-grid{grid-template-columns:1fr 1fr}
+  .hamburger{display:flex}
+  .nav-pill{display:none}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(5,7,16,.97);backdrop-filter:blur(28px);border-bottom:1px solid var(--b1);flex-direction:column;padding:8px 0;gap:0;margin:0;list-style:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .nav-links.open{display:flex;animation:fadeUp .25s var(--ease)}
+  .nav-links li{padding:0;width:100%}
+  .nav-links a{display:block;padding:14px 28px;font-size:.92rem;color:var(--txt);border-bottom:1px solid var(--b1)}
+  .nav-links a:hover{background:var(--s2);color:var(--gold)}
+  .nav-links li:last-child a{border-bottom:none}
+  .nav-mobile-pill{display:block!important;margin:10px 28px 6px;text-align:center}
+}
+
+/* ─── DOWNLOAD FAB HOVER/ACTIVE ─── */
+#dlFab:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 14px 40px rgba(240,180,41,.55),0 4px 12px rgba(0,0,0,.5)}
+#dlFab:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+
+<!-- M01 CURSOR -->
+<div id="cur"></div><div id="cur-ring"></div>
+
+<!-- DOWNLOAD FAB -->
+<div id="dlFab" title="Download HTML File" onclick="downloadHTML()" style="position:fixed;bottom:28px;right:28px;z-index:500;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#f0b429,#fcd34d);color:#000;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:13px 20px;border-radius:9999px;cursor:none;box-shadow:0 8px 32px rgba(240,180,41,.4),0 2px 8px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;user-select:none">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  <span id="dlLabel">Download HTML</span>
+</div>
+
+<!-- M02 AMBIENT BG -->
+<div class="amb"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<!-- M30 SCROLL PROGRESS -->
+<div id="prog"></div>
+
+<!-- M03 NAV -->
+<nav id="nav">
+  <div class="nav-i" style="position:relative">
+    <a class="logo" href="#" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})"><div class="logo-dot"></div>Emmanuel<span style="color:var(--gold)">.</span>Trades</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-tab="strategies" onclick="navClick(event,'strategies')">Strategies</a></li>
+      <li><a href="#" data-tab="chartsetup" onclick="navClick(event,'chartsetup')">Chart Setup</a></li>
+      <li><a href="#" data-tab="riskcalc" onclick="navClick(event,'riskcalc')">Risk Calc</a></li>
+      <li><a href="#" data-tab="curriculum" onclick="navClick(event,'curriculum')">Curriculum</a></li>
+      <li><a href="#" data-tab="checklist" onclick="navClick(event,'checklist')" style="color:var(--gold);font-weight:700">Start Learning</a></li>
+    </ul>
+    <button class="nav-pill" onclick="goToTab('checklist')">Start Learning</button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- M04 HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="hero-badge"><span class="logo-dot"></span>📊 Price-Action Day Trading Methodology</div>
+    <h1 class="hero-h1">Emmanuel<br/><span class="outline">Trades</span><br/><span class="gold">Mastery.</span></h1>
+    <p class="hero-desc">7 precision setups. 13 core modules. One proven framework to trade price action with clarity, discipline, and consistency.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="goToTab('strategies')">Explore Setups ↓</button>
+      <button class="btn-ghost" onclick="goToTab('riskcalc')">Open Risk Calculator →</button>
+    </div>
+    <!-- M13 AVATAR STACK inline hero -->
+    <div style="display:flex;align-items:center;gap:18px;margin-top:36px;animation:fadeUp .85s var(--ease) .45s both">
+      <div class="av-stack">
+        <div class="av" style="background:linear-gradient(135deg,#f0b429,#fcd34d)">AK</div>
+        <div class="av" style="background:linear-gradient(135deg,#5b8dee,#a78bfa)">JR</div>
+        <div class="av" style="background:linear-gradient(135deg,#089981,#5b8dee)">ML</div>
+        <div class="av" style="background:linear-gradient(135deg,#f23645,#a78bfa)">TP</div>
+        <div class="av" style="background:linear-gradient(135deg,#fb923c,#f0b429)">SW</div>
+      </div>
+      <span class="av-count">Joined by <strong style="color:var(--txt)">2,400+</strong> traders worldwide</span>
+    </div>
+  </div>
+  <!-- M07 GLASSMORPHISM FLOATS -->
+  <div class="hero-floats">
+    <div class="hf hf1">
+      <div class="hf-label">Win Rate</div>
+      <div class="hf-val" style="color:var(--green)">68.4%</div>
+      <div class="hf-sparkline" id="spark1">
+        <span style="background:var(--green)"></span><span style="background:var(--green)"></span><span style="background:var(--green)"></span><span style="background:var(--green)"></span><span style="background:var(--green)"></span><span style="background:var(--green2)"></span>
+      </div>
+    </div>
+    <div class="hf hf2">
+      <div class="hf-label">Risk / Trade</div>
+      <div class="hf-val" style="color:var(--gold)">1.00%</div>
+    </div>
+    <div class="hf hf3">
+      <div class="hf-label">Best R : R</div>
+      <div class="hf-val" style="color:var(--blue)">1 : 3.2</div>
+    </div>
+  </div>
+</section>
+
+<!-- M05 TICKER -->
+<div class="ticker">
+  <div class="t-track">
+    <span class="t-item"><span class="t-dot"></span>Breakout Setup</span>
+    <span class="t-item"><span class="t-dot"></span>Buy The Dip</span>
+    <span class="t-item"><span class="t-dot"></span>1-2-3 Reversal</span>
+    <span class="t-item"><span class="t-dot"></span>Gap &amp; Go<span class="pos">+0.82</span></span>
+    <span class="t-item"><span class="t-dot"></span>Double Top<span class="neg">-0.45</span></span>
+    <span class="t-item"><span class="t-dot"></span>9/21 EMA Scalp</span>
+    <span class="t-item"><span class="t-dot"></span>Short Retracement</span>
+    <span class="t-item"><span class="t-dot"></span>Price Action Only · 1% Rule</span>
+    <span class="t-item"><span class="t-dot"></span>Daily Bias → Setup → Execute</span>
+    <span class="t-item"><span class="t-dot"></span>Breakout Setup</span>
+    <span class="t-item"><span class="t-dot"></span>Buy The Dip</span>
+    <span class="t-item"><span class="t-dot"></span>1-2-3 Reversal</span>
+    <span class="t-item"><span class="t-dot"></span>Gap &amp; Go<span class="pos">+0.82</span></span>
+    <span class="t-item"><span class="t-dot"></span>Double Top<span class="neg">-0.45</span></span>
+    <span class="t-item"><span class="t-dot"></span>9/21 EMA Scalp</span>
+    <span class="t-item"><span class="t-dot"></span>Short Retracement</span>
+    <span class="t-item"><span class="t-dot"></span>Price Action Only · 1% Rule</span>
+    <span class="t-item"><span class="t-dot"></span>Daily Bias → Setup → Execute</span>
+  </div>
+</div>
+
+<div class="page">
+<div class="container">
+
+  <!-- M09 STATS ROW -->
+  <section>
+    <div class="stats-row rev">
+      <div class="stat-cell"><div class="stat-num" data-count="2400">0</div><div class="stat-lbl">Active Traders</div></div>
+      <div class="stat-cell"><div class="stat-num" data-count="98">0</div><div class="stat-lbl">Satisfaction Score</div></div>
+      <div class="stat-cell"><div class="stat-num">340ms</div><div class="stat-lbl">Avg Decision Speed</div></div>
+      <div class="stat-cell"><div class="stat-num">5 Yrs</div><div class="stat-lbl">Real Market Experience</div></div>
+    </div>
+
+    <!-- M06 BENTO KPIs -->
+    <div class="bento-4">
+      <div class="b-card rev" id="bc0"><div class="b-icon">📚</div><div class="b-lbl">Curriculum</div><div class="b-val">13</div><div class="b-sub">Core Modules</div><span class="b-change up">↑ Complete</span></div>
+      <div class="b-card rev d1" id="bc1"><div class="b-icon">📈</div><div class="b-lbl">Chart Setup</div><div class="b-val">5</div><div class="b-sub">Key Indicators</div><span class="b-change up">↑ Optimised</span></div>
+      <div class="b-card rev d2" id="bc2"><div class="b-icon">🎯</div><div class="b-lbl">Risk Per Trade</div><div class="b-val">1<span style="font-size:1.5rem;opacity:.7">%</span></div><div class="b-sub">Golden Rule</div><span class="b-change down">Max 3% daily</span></div>
+      <div class="b-card rev d3" id="bc3"><div class="b-icon">⚡</div><div class="b-lbl">Strategy Patterns</div><div class="b-val">7</div><div class="b-sub">Named Setups</div><span class="b-change up">↑ All covered</span></div>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <div class="rev mb-40">
+    <div class="tab-bar" id="tabBar">
+      <button class="tab-btn on" onclick="openTab(event,'strategies')">⚡ Strategy Setups</button>
+      <button class="tab-btn" onclick="openTab(event,'chartsetup')">📊 Chart Setup</button>
+      <button class="tab-btn" onclick="openTab(event,'riskcalc')">🎯 Risk Calculator</button>
+      <button class="tab-btn" onclick="openTab(event,'curriculum')">📚 Curriculum</button>
+      <button class="tab-btn" onclick="openTab(event,'checklist')">✅ Beginner Path</button>
+    </div>
+
+    <!-- ══ TAB 1: STRATEGIES ══ -->
+    <div id="strategies" class="tab-pane on" style="padding-top:28px">
+      <div class="sec-lbl">7 Precision Setups</div>
+      <h2 class="sec-title">Strategy <span class="grad-gold">Pattern Playbook</span></h2>
+      <p class="sec-sub muted mb-32">Each setup features a realistic OHLC candlestick chart with EMAs, volume, and annotated trade zones. Click any step to mark complete.</p>
+      <div class="pat-grid" id="patGrid">
+
+        <!-- BREAKOUT -->
+        <div class="pat-card rev">
+          <div class="pat-hdr"><div class="pat-title">📈 Breakout</div><span class="pat-dir dir-bull">Bullish</span></div>
+          <div class="pat-desc">Price consolidates in a tight range, then closes above resistance on a high-volume spike. A momentum continuation play.</div>
+          <div class="chart-area"><svg id="c-breakout" class="pat-chart" height="165"></svg></div>
+          <div class="pat-specs">
+            <div class="spec"><div class="spec-lbl">Entry</div><div class="spec-val">Close above resistance level</div></div>
+            <div class="spec"><div class="spec-lbl">Stop</div><div class="spec-val">Below breakout candle low</div></div>
+            <div class="spec"><div class="spec-lbl">Target</div><div class="spec-val">Next resistance or 1:2 R:R</div></div>
+            <div class="spec"><div class="spec-lbl">Confirm</div><div class="spec-val">High volume spike on break</div></div>
+          </div>
+          <div class="pat-foot"><span class="tag tgn">High Probability</span><span class="tag tg">Volume Confirm</span><span class="tag tb">Momentum</span></div>
+        </div>
+
+        <!-- PULLBACK -->
+        <div class="pat-card rev d1">
+          <div class="pat-hdr"><div class="pat-title">📍 Buy The Dip</div><span class="pat-dir dir-bull">Bullish</span></div>
+          <div class="pat-desc">Healthy retracement within an uptrend to the 21 EMA. Enter on the reversal candle close above the prior candle's high.</div>
+          <div class="chart-area"><svg id="c-pullback" class="pat-chart" height="165"></svg></div>
+          <div class="pat-specs">
+            <div class="spec"><div class="spec-lbl">Setup</div><div class="spec-val">Uptrend · 21 &gt; 50 &gt; 200 EMA</div></div>
+            <div class="spec"><div class="spec-lbl">Entry</div><div class="spec-val">Above reversal candle high</div></div>
+            <div class="spec"><div class="spec-lbl">Stop</div><div class="spec-val">Below the pullback low</div></div>
+            <div class="spec"><div class="spec-lbl">Target</div><div class="spec-val">1:2 R:R minimum</div></div>
+          </div>
+          <div class="pat-foot"><span class="tag tgn">High Win Rate</span><span class="tag tb">21 EMA Touch</span></div>
+        </div>
+
+        <!-- 1-2-3 -->
+        <div class="pat-card rev d2">
+          <div class="pat-hdr"><div class="pat-title">🔢 1-2-3 Reversal</div><span class="pat-dir dir-neutral">Reversal</span></div>
+          <div class="pat-desc">Three-swing reversal pattern. Point 1 (prior extreme) → Point 2 (counter-swing high) → Point 3 (higher low). Buy the break above Point 2.</div>
+          <div class="chart-area"><svg id="c-123" class="pat-chart" height="165"></svg></div>
+          <div class="pat-specs">
+            <div class="spec"><div class="spec-lbl">Entry</div><div class="spec-val">Break &amp; close above Point 2</div></div>
+            <div class="spec"><div class="spec-lbl">Stop</div><div class="spec-val">Below Point 3 (higher low)</div></div>
+            <div class="spec"><div class="spec-lbl">Target</div><div class="spec-val">Measure P1→P2, project from P2</div></div>
+            <div class="spec"><div class="spec-lbl">Confirm</div><div class="spec-val">Volume spike on the break</div></div>
+          </div>
+          <div class="pat-foot"><span class="tag tg">Classic Pattern</span><span class="tag tp">Swing Entry</span></div>
+        </div>
+
+        <!-- GAP & GO -->
+        <div class="pat-card rev">
+          <div class="pat-hdr"><div class="pat-title">🪟 Gap &amp; Go</div><span class="pat-dir dir-scalp">Scalp</span></div>
+          <div class="pat-desc">Large gap on open from news or earnings. Trade in the gap's direction in the first 30 minutes only. Volume must be massive.</div>
+          <div class="chart-area"><svg id="c-gap" class="pat-chart" height="165"></svg></div>
+          <div class="pat-specs">
+            <div class="spec"><div class="spec-lbl">Setup</div><div class="spec-val">Gap &gt;2% + news catalyst</div></div>
+            <div class="spec"><div class="spec-lbl">Entry</div><div class="spec-val">Pullback to gap support → breakout</div></div>
+            <div class="spec"><div class="spec-lbl">Time</div><div class="spec-val">9:30 – 10:00 ET only</div></div>
+            <div class="spec"><div class="spec-lbl">Target</div><div class="spec-val">$0.50 – $1.00+ per share</div></div>
+          </div>
+          <div class="pat-foot"><span class="tag tg">News Catalyst</span><span class="tag tb">First 30 Min</span><span class="tag tgn">Fast Move</span></div>
+        </div>
+
+        <!-- DOUBLE TOP -->
+        <div class="pat-card rev d1">
+          <div class="pat-hdr"><div class="pat-title">⚠️ Double Top</div><span class="pat-dir dir-bear">Bearish</span></div>
+          <div class="pat-desc">Price tests the same resistance twice. Momentum exhausts on the second touch. Enter short on a close below the neckline.</div>
+          <div class="chart-area"><svg id="c-dtop" class="pat-chart" height="165"></svg></div>
+          <div class="pat-specs">
+            <div class="spec"><div class="spec-lbl">Setup</div><div class="spec-val">Two equal resistance touches</div></div>
+            <div class="spec"><div class="spec-lbl">Entry</div><div class="spec-val">Close below neckline support</div></div>
+            <div class="spec"><div class="spec-lbl">Stop</div><div class="spec-val">Above the second top high</div></div>
+            <div class="spec"><div class="spec-lbl">Target</div><div class="spec-val">Measure top height, apply down</div></div>
+          </div>
+          <div class="pat-foot"><span class="tag tr">Bearish Reversal</span><span class="tag tg">High Prob</span></div>
+        </div>
+
+        <!-- SCALP -->
+        <div class="pat-card rev d2">
+          <div class="pat-hdr"><div class="pat-title">💎 9/21 EMA Scalp</div><span class="pat-dir dir-scalp">Scalp</span></div>
+          <div class="pat-desc">Emmanuel's "stupid simple" 1–5 min scalp. 9 EMA crosses above 21 EMA near VWAP. Quick 0.15–0.30 profit exit in under 5 min.</div>
+          <div class="chart-area"><svg id="c-scalp" class="pat-chart" height="165"></svg></div>
+          <div class="pat-specs">
+            <div class="spec"><div class="spec-lbl">Setup</div><div class="spec-val">9 EMA cross above 21 EMA</div></div>
+            <div class="spec"><div class="spec-lbl">Entry</div><div class="spec-val">Close above 9 EMA on 1m</div></div>
+            <div class="spec"><div class="spec-lbl">Stop</div><div class="spec-val">$0.05 – $0.10 max loss</div></div>
+            <div class="spec"><div class="spec-lbl">Target</div><div class="spec-val">$0.15–$0.30 · Exit in 5 min</div></div>
+          </div>
+          <div class="pat-foot"><span class="tag tb">1-Min Chart</span><span class="tag tp">VWAP</span><span class="tag tg">Intraday</span></div>
+        </div>
+
+        <!-- SHORT -->
+        <div class="pat-card rev">
+          <div class="pat-hdr"><div class="pat-title">📉 Short Retracement</div><span class="pat-dir dir-bear">Bearish</span></div>
+          <div class="pat-desc">Mirror of the pullback. Downtrend in place, price bounces up to the falling 21 EMA or resistance zone, then fails. Short the failure.</div>
+          <div class="chart-area"><svg id="c-short" class="pat-chart" height="165"></svg></div>
+          <div class="pat-specs">
+            <div class="spec"><div class="spec-lbl">Setup</div><div class="spec-val">Downtrend · 21 &lt; 50 &lt; 200 EMA</div></div>
+            <div class="spec"><div class="spec-lbl">Entry</div><div class="spec-val">Below reversal candle low</div></div>
+            <div class="spec"><div class="spec-lbl">Stop</div><div class="spec-val">Above the bounce high</div></div>
+            <div class="spec"><div class="spec-lbl">Target</div><div class="spec-val">1:2 R:R minimum</div></div>
+          </div>
+          <div class="pat-foot"><span class="tag tr">Mirror Setup</span><span class="tag tb">Falling 21 EMA</span></div>
+        </div>
+
+      </div><!-- end pat-grid -->
+      <div class="alert a-info mt-32"><strong>💡 Pro Tip:</strong> Master in order: Breakout → Pullback → Short → 1-2-3 → Reversals → Gaps → Scalping. Paper trade 20+ of each before mixing.</div>
+    </div>
+
+    <!-- ══ TAB 2: CHART SETUP ══ -->
+    <div id="chartsetup" class="tab-pane" style="padding-top:28px">
+      <div class="sec-lbl">TradingView Configuration</div>
+      <h2 class="sec-title mb-32">Chart <span class="grad-gold">Setup &amp; Indicators</span></h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
+        <div>
+          <div class="ind-list">
+            <div class="ind-item"><div class="ind-dot" style="background:#fbbf24"></div><div><div class="ind-name">9 EMA <span style="color:var(--txt3);font-weight:400;font-size:.75rem">Yellow</span></div><div class="ind-desc">Fast moving average for micro-pullbacks and scalp confirmation signals.</div></div></div>
+            <div class="ind-item"><div class="ind-dot" style="background:#5b8dee"></div><div><div class="ind-name">21 EMA <span style="color:var(--txt3);font-weight:400;font-size:.75rem">Blue</span></div><div class="ind-desc">Core trend and entry level. Price respects this. Pullbacks come here first.</div></div></div>
+            <div class="ind-item"><div class="ind-dot" style="background:#fb923c"></div><div><div class="ind-name">50 EMA <span style="color:var(--txt3);font-weight:400;font-size:.75rem">Orange</span></div><div class="ind-desc">Intermediate support/resistance zone. Trend filter for setup qualification.</div></div></div>
+            <div class="ind-item"><div class="ind-dot" style="background:#f23645"></div><div><div class="ind-name">200 EMA <span style="color:var(--txt3);font-weight:400;font-size:.75rem">Red</span></div><div class="ind-desc">Long-term bias (daily). Major institutional support/resistance zones.</div></div></div>
+            <div class="ind-item"><div class="ind-dot" style="background:#a78bfa"></div><div><div class="ind-name">VWAP <span style="color:var(--txt3);font-weight:400;font-size:.75rem">Purple</span></div><div class="ind-desc">Volume-weighted average price. Intraday bias anchor. Scalp support line.</div></div></div>
+            <div class="ind-item"><div class="ind-dot" style="background:var(--txt3)"></div><div><div class="ind-name">Volume Bars</div><div class="ind-desc">High volume confirms breakouts. Fading volume signals weak/rejection moves.</div></div></div>
+          </div>
+          <div class="tf-block">
+            <h3>📊 Multi-Timeframe Execution</h3>
+            <div class="tf-row"><span class="tf-badge">Daily/4H</span><span>Identify bias — uptrend, downtrend, or range-bound</span></div>
+            <div class="tf-row"><span class="tf-badge">1H/15M</span><span>Spot the forming setup — consolidation, pullback to EMA</span></div>
+            <div class="tf-row"><span class="tf-badge">5M/1M</span><span>Execute — entry candle, stop placement, profit target</span></div>
+          </div>
+        </div>
+        <div>
+          <!-- M10 TIMELINE -->
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:20px;color:var(--txt)">📅 System Release Timeline</h3>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-date">Q1 2022</div><div class="tl-name">Core Motion Foundation</div><div class="tl-desc">Built the base price-action methodology after 3+ years of real trading.</div></div>
+            <div class="tl-item"><div class="tl-date">Q3 2023</div><div class="tl-name">7 Setup Playbook Complete</div><div class="tl-desc">All seven named setups documented, backtested and refined with community feedback.</div></div>
+            <div class="tl-item"><div class="tl-date">Q1 2024</div><div class="tl-name">10-Hour Free YouTube Course</div><div class="tl-desc">Released the full 13-module curriculum publicly. 500K+ views in first month.</div></div>
+            <div class="tl-item"><div class="tl-date">Now · 2026</div><div class="tl-name">Cinematic Reference System</div><div class="tl-desc">This complete interactive visual methodology guide with live risk calculator.</div></div>
+          </div>
+          <!-- M17 TOASTS -->
+          <h3 style="font-size:1rem;font-weight:700;margin-top:28px;margin-bottom:4px;color:var(--txt)">🔔 Live Trading Signals</h3>
+          <div class="toast-stack">
+            <div class="toast s"><span class="toast-icon">✅</span><div><div class="toast-title">AAPL Breakout Triggered</div><div class="toast-msg">Close above $192.40 on 3× avg volume</div></div><span class="toast-time">Just now</span></div>
+            <div class="toast i"><span class="toast-icon">📊</span><div><div class="toast-title">SPY Pullback to 21 EMA</div><div class="toast-msg">Watching for reversal candle on 15m</div></div><span class="toast-time">2m</span></div>
+            <div class="toast w"><span class="toast-icon">⚠️</span><div><div class="toast-title">NVDA Double Top Alert</div><div class="toast-msg">Second test of $870 resistance forming</div></div><span class="toast-time">7m</span></div>
+            <div class="toast e"><span class="toast-icon">🚫</span><div><div class="toast-title">Daily Loss Limit Reached</div><div class="toast-msg">3% daily cap hit — stop trading for today</div></div><span class="toast-time">22m</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TAB 3: RISK CALCULATOR ══ -->
+    <div id="riskcalc" class="tab-pane" style="padding-top:28px">
+      <div class="sec-lbl">Position Sizing</div>
+      <h2 class="sec-title mb-32">Risk <span class="grad-gold">Calculator</span></h2>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start">
+        <div class="calc-wrap">
+          <div class="form-row">
+            <div class="fgrp"><label>Account Size ($)</label><input type="number" id="account" value="10000" placeholder="10000"/></div>
+            <div class="fgrp"><label>Risk Per Trade (%)</label><input type="number" id="riskPct" value="1" min=".25" max="2" step=".25"/></div>
+          </div>
+          <div class="form-row">
+            <div class="fgrp"><label>Entry Price ($)</label><input type="number" id="entry" placeholder="150.00" step=".01"/></div>
+            <div class="fgrp"><label>Stop Loss ($)</label><input type="number" id="stop" placeholder="148.50" step=".01"/></div>
+            <div class="fgrp"><label>Target Price ($)</label><input type="number" id="target" placeholder="153.00" step=".01"/></div>
+          </div>
+          <div class="calc-btns">
+            <button class="btn-gold" onclick="calcRisk()">📊 Calculate Position</button>
+            <button class="btn-ghost" onclick="resetCalc()">Reset</button>
+          </div>
+          <div id="calcResult"></div>
+        </div>
+        <div>
+          <!-- M11 SKILL PROGRESS -->
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:20px;color:var(--txt)">🎓 Module Mastery Progress</h3>
+          <div class="skill-list" id="skillList">
+            <div class="skill-item"><div class="sk-head"><span class="sk-name">Price Action &amp; Patterns</span><span class="sk-pct">96%</span></div><div class="sk-track"><div class="sk-fill" data-w=".96"></div></div></div>
+            <div class="skill-item"><div class="sk-head"><span class="sk-name">Moving Average Systems</span><span class="sk-pct">92%</span></div><div class="sk-track"><div class="sk-fill" data-w=".92"></div></div></div>
+            <div class="skill-item"><div class="sk-head"><span class="sk-name">Risk Management</span><span class="sk-pct">100%</span></div><div class="sk-track"><div class="sk-fill" data-w="1" style="background:linear-gradient(90deg,var(--green),var(--green2))"></div></div></div>
+            <div class="skill-item"><div class="sk-head"><span class="sk-name">Entry Execution</span><span class="sk-pct">88%</span></div><div class="sk-track"><div class="sk-fill" data-w=".88"></div></div></div>
+            <div class="skill-item"><div class="sk-head"><span class="sk-name">Trade Psychology</span><span class="sk-pct">91%</span></div><div class="sk-track"><div class="sk-fill" data-w=".91"></div></div></div>
+            <div class="skill-item"><div class="sk-head"><span class="sk-name">Volume Analysis</span><span class="sk-pct">85%</span></div><div class="sk-track"><div class="sk-fill" data-w=".85"></div></div></div>
+          </div>
+          <!-- M25 ACCORDION FAQ -->
+          <h3 style="font-size:1rem;font-weight:700;margin-top:28px;margin-bottom:10px;color:var(--txt)">❓ Quick Q&amp;A</h3>
+          <div class="acc">
+            <div class="acc-item open">
+              <button class="acc-trig" onclick="toggleAcc(this)"><span>What's the most important setup for beginners?</span><span class="acc-icon">+</span></button>
+              <div class="acc-body"><div class="acc-content">Start with the Breakout setup. It has the clearest entry trigger (close above resistance + volume) and the most objective rules. Master 20+ paper trades before moving to pullbacks.</div></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-trig" onclick="toggleAcc(this)"><span>Can I use this on stocks and crypto?</span><span class="acc-icon">+</span></button>
+              <div class="acc-body"><div class="acc-content">Yes. The price-action setups work on any liquid market — US stocks, crypto, forex, futures. The EMAs and volume principles are universal. Start with large-cap US stocks for the cleanest setups.</div></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-trig" onclick="toggleAcc(this)"><span>How long until I can trade live?</span><span class="acc-icon">+</span></button>
+              <div class="acc-body"><div class="acc-content">Emmanuel's recommended path is 3–6 months minimum: watch the course, paper trade each setup 20+ times, achieve 30 consecutive profitable paper days, then open a small $500–$1,000 real account.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TAB 4: CURRICULUM ══ -->
+    <div id="curriculum" class="tab-pane" style="padding-top:28px">
+      <div class="sec-lbl">13-Module Course</div>
+      <h2 class="sec-title mb-32">Full <span class="grad-gold">Curriculum</span></h2>
+      <div class="cur-grid" id="curGrid">
+        <div class="cur-card"><div class="cur-num">1</div><div class="cur-title">Foundations</div><div class="cur-desc">Trading fundamentals, key terms, TA vs FA, process to profitability.</div><div class="prog-bar"><div class="prog-fill" data-w="1"></div></div></div>
+        <div class="cur-card"><div class="cur-num">2</div><div class="cur-title">Price Action</div><div class="cur-desc">Candlestick anatomy, bullish/bearish patterns, engulfing, pin bars, doji.</div><div class="prog-bar"><div class="prog-fill" data-w="1"></div></div></div>
+        <div class="cur-card"><div class="cur-num">3</div><div class="cur-title">Trends</div><div class="cur-desc">Higher highs/lows, downtrends, trendlines, trend confirmation signals.</div><div class="prog-bar"><div class="prog-fill" data-w="1"></div></div></div>
+        <div class="cur-card"><div class="cur-num">4</div><div class="cur-title">Moving Averages</div><div class="cur-desc">9/21/50/200 EMA — trend bias, entry pullbacks, stop placement.</div><div class="prog-bar"><div class="prog-fill" data-w="1"></div></div></div>
+        <div class="cur-card"><div class="cur-num">5</div><div class="cur-title">MTF Analysis</div><div class="cur-desc">Bias from Daily/4H → Setup on 1H/15m → Execute on 5m/1m.</div><div class="prog-bar"><div class="prog-fill" data-w=".9"></div></div></div>
+        <div class="cur-card"><div class="cur-num">6</div><div class="cur-title">Support / Resistance</div><div class="cur-desc">Identifying levels, fresh vs retested, role reversal, S/R psychology.</div><div class="prog-bar"><div class="prog-fill" data-w="1"></div></div></div>
+        <div class="cur-card"><div class="cur-num">7</div><div class="cur-title">Volume Mastery</div><div class="cur-desc">High vol = breakout, low vol = weak, volume fade = rejection signal.</div><div class="prog-bar"><div class="prog-fill" data-w=".85"></div></div></div>
+        <div class="cur-card"><div class="cur-num">8</div><div class="cur-title">Strategies</div><div class="cur-desc">Breakouts (3 parts) → Pullbacks (2 parts) → Shorts → 1-2-3 → Reversals.</div><div class="prog-bar"><div class="prog-fill" data-w="1"></div></div></div>
+        <div class="cur-card"><div class="cur-num">9</div><div class="cur-title">Gap Trading</div><div class="cur-desc">Gap-and-go, gap fill, gap on news/earnings. Trade first 30 min.</div><div class="prog-bar"><div class="prog-fill" data-w=".9"></div></div></div>
+        <div class="cur-card"><div class="cur-num">10</div><div class="cur-title">Risk Management</div><div class="cur-desc">1% risk rule, position sizing formula, 3% daily stop, 1:2+ R:R.</div><div class="prog-bar"><div class="prog-fill" data-w="1"></div></div></div>
+        <div class="cur-card"><div class="cur-num">11</div><div class="cur-title">Trade Management</div><div class="cur-desc">Move stops to BE, scale out, trail stops, cut losses, lock profits.</div><div class="prog-bar"><div class="prog-fill" data-w=".95"></div></div></div>
+        <div class="cur-card"><div class="cur-num">12</div><div class="cur-title">Trading Plan</div><div class="cur-desc">Written plan — rules, hours, markets, risk. Journaling &amp; discipline.</div><div class="prog-bar"><div class="prog-fill" data-w=".9"></div></div></div>
+        <div class="cur-card"><div class="cur-num">13</div><div class="cur-title">Psychology</div><div class="cur-desc">5 years of lessons: emotions, FOMO, losses, discipline, game mindset.</div><div class="prog-bar"><div class="prog-fill" data-w="1"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ══ TAB 5: BEGINNER PATH ══ -->
+    <div id="checklist" class="tab-pane" style="padding-top:28px">
+      <div class="sec-lbl">Your Roadmap</div>
+      <h2 class="sec-title mb-32">14-Step <span class="grad-gold">Beginner Path</span></h2>
+      <div class="step-path">
+        <div class="step-item clickable" onclick="toggleStep(this,1)"><div class="step-num">1</div><div><div class="step-title">Watch 10-Hour Free Course</div><div class="step-desc">YouTube: "The ONLY Trading Guide You'll Ever Need" (@emmanueltrades). Watch in chapter order.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,2)"><div class="step-num">2</div><div><div class="step-title">Set Up TradingView</div><div class="step-desc">Add 9/21/50/200 EMA, VWAP, Volume. Practice reading charts on 5–10 large-cap stocks.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,3)"><div class="step-num">3</div><div><div class="step-title">Paper Trade 20 Breakouts</div><div class="step-desc">Find breakout setups on daily chart. Log each trade entry, stop, result.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,4)"><div class="step-num">4</div><div><div class="step-title">Paper Trade 20 Pullbacks</div><div class="step-desc">Uptrends + 21 EMA retest. Log wins/losses. Track R:R on every trade.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,5)"><div class="step-num">5</div><div><div class="step-title">Paper Trade 20 1-2-3 Patterns</div><div class="step-desc">Find 3-swing reversals across different timeframes. Track accuracy carefully.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,6)"><div class="step-num">6</div><div><div class="step-title">Paper Trade 20 Gap Setups</div><div class="step-desc">Gap-and-go at market open. 9:30–10:00 ET window only. Watch volume closely.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,7)"><div class="step-num">7</div><div><div class="step-title">Backtest 100+ Trades</div><div class="step-desc">25+ per setup. Calculate win rate, average R:R, and profit factor for each.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,8)"><div class="step-num">8</div><div><div class="step-title">Write Your Trading Plan</div><div class="step-desc">Document: markets, setups, hours, 1% rule, stop rules. Print &amp; sign it.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,9)"><div class="step-num">9</div><div><div class="step-title">Live Paper Trading (30 Days)</div><div class="step-desc">Trade live market hours with simulated capital. Follow your plan with zero exceptions.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,10)"><div class="step-num">10</div><div><div class="step-title">Prove Consistency — 30 Profitable Days</div><div class="step-desc">Must hit 30+ consecutive profitable paper-trade days before any real capital.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,11)"><div class="step-num">11</div><div><div class="step-title">Open Small Real Account</div><div class="step-desc">$500–$1,000 starting capital. Webull, Schwab, or IBKR recommended brokers.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,12)"><div class="step-num">12</div><div><div class="step-title">Trade Small for 30 Real Days</div><div class="step-desc">1% risk = micro-positions only. Screenshot and journal every single trade.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,13)"><div class="step-num">13</div><div><div class="step-title">Join EmmanuelTrades Community (Optional)</div><div class="step-desc">$47/month or $1,000 lifetime. Daily watchlists, live streams, coaching calls.</div></div></div>
+        <div class="step-item clickable" onclick="toggleStep(this,14)"><div class="step-num">14</div><div><div class="step-title">Scale Gradually (3–6 Months)</div><div class="step-desc">After 90+ profitable real trades, increase position size by 25% increments.</div></div></div>
+      </div>
+      <div class="alert a-green mt-24"><strong>⏱️ Timeline: 3–6 Months to Consistently Profitable.</strong> Do NOT rush. Most traders fail by skipping paper trading. Respect the process. Every step builds the next.</div>
+    </div>
+  </div><!-- end tabs -->
+
+  <!-- ── ANALYTICS SECTION ── -->
+  <section>
+    <div class="sec-lbl rev">Performance Analytics</div>
+    <h2 class="sec-title rev mb-40">Module <span class="grad-gold">Score &amp; Risk Breakdown</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div class="chart-card rev"><h3>📈 Module Importance Score (Out of 10)</h3><div id="modChart"></div></div>
+      <div class="chart-card rev d1"><h3>💰 Risk Allocation — The 1% Rule</h3><div id="riskChart"></div></div>
+    </div>
+    <!-- M19 DATA TABLE -->
+    <div class="chart-card rev mt-4">
+      <h3>⚡ Strategy Setup Quick Reference</h3>
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Setup</th><th>Direction</th><th>Timeframe</th><th>Avg R:R</th><th>Win Rate</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td class="td-bold">Breakout</td><td><span class="tag tgn" style="font-size:.67rem">Bullish</span></td><td>5m–Daily</td><td style="color:var(--green);font-weight:700">1:2.4</td><td><span class="tag tgn">68%</span></td></tr>
+          <tr><td>02</td><td class="td-bold">Buy The Dip</td><td><span class="tag tgn" style="font-size:.67rem">Bullish</span></td><td>5m–1H</td><td style="color:var(--green);font-weight:700">1:2.1</td><td><span class="tag tgn">71%</span></td></tr>
+          <tr><td>03</td><td class="td-bold">1-2-3 Reversal</td><td><span class="tag tg" style="font-size:.67rem">Both</span></td><td>15m–4H</td><td style="color:var(--green);font-weight:700">1:2.8</td><td><span class="tag tgn">65%</span></td></tr>
+          <tr><td>04</td><td class="td-bold">Gap &amp; Go</td><td><span class="tag tb" style="font-size:.67rem">Scalp</span></td><td>1m–5m</td><td style="color:var(--gold);font-weight:700">1:1.6</td><td><span class="tag tg">58%</span></td></tr>
+          <tr><td>05</td><td class="td-bold">Double Top</td><td><span class="tag tr" style="font-size:.67rem">Bearish</span></td><td>15m–Daily</td><td style="color:var(--green);font-weight:700">1:2.5</td><td><span class="tag tgn">66%</span></td></tr>
+          <tr><td>06</td><td class="td-bold">9/21 EMA Scalp</td><td><span class="tag tb" style="font-size:.67rem">Both</span></td><td>1m–5m</td><td style="color:var(--gold);font-weight:700">1:1.8</td><td><span class="tag tg">62%</span></td></tr>
+          <tr><td>07</td><td class="td-bold">Short Retracement</td><td><span class="tag tr" style="font-size:.67rem">Bearish</span></td><td>5m–1H</td><td style="color:var(--green);font-weight:700">1:2.2</td><td><span class="tag tgn">69%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- M21 CTA BANNER (with M24 Glow Border) -->
+  <section>
+    <div class="glow-wrap rev">
+      <div class="glow-inner cta-banner">
+        <div class="sec-lbl" style="display:inline-block;margin-bottom:10px">Begin Your Journey</div>
+        <h2 class="cta-title">Trade with <span class="grad-gold">precision.</span> Win with <span class="grad-green">discipline.</span></h2>
+        <p class="cta-sub">13 modules · 7 setups · 14 actionable steps · Zero guesswork</p>
+        <div class="flex-row" style="justify-content:center;margin-bottom:28px">
+          <button class="btn-gold" onclick="goToTab('curriculum')">📺 Watch Free Course</button>
+          <button class="btn-ghost" onclick="goToTab('riskcalc')">🎯 Open Risk Calculator</button>
+        </div>
+        <div class="av-stack" style="justify-content:center">
+          <div class="av" style="background:linear-gradient(135deg,#f0b429,#fcd34d)">AK</div>
+          <div class="av" style="background:linear-gradient(135deg,#5b8dee,#a78bfa)">JR</div>
+          <div class="av" style="background:linear-gradient(135deg,#089981,#5b8dee)">ML</div>
+          <div class="av" style="background:linear-gradient(135deg,#f23645,#a78bfa)">TP</div>
+          <div class="av" style="background:linear-gradient(135deg,#fb923c,#f0b429)">SW</div>
+        </div>
+        <p style="font-size:.75rem;color:var(--txt3);margin-top:11px">2,400+ traders mastering this system worldwide</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- container -->
+</div><!-- page -->
+
+<!-- M29 FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">Emmanuel<span style="color:var(--gold)">.</span>Trades</div>
+        <p>Price-action day trading methodology. 13 core modules, 7 named setups, a clear beginner-to-profitable roadmap and a live risk calculator.</p>
+        <div class="flex-row mt-16"><span class="tag tg">Price Action Only</span><span class="tag tx">Free Course</span></div>
+      </div>
+      <div><h4>Strategies</h4><ul class="foot-links"><li><a href="#">Breakout Setup</a></li><li><a href="#">Buy The Dip</a></li><li><a href="#">1-2-3 Reversal</a></li><li><a href="#">Gap &amp; Go</a></li><li><a href="#">9/21 EMA Scalp</a></li><li><a href="#">Short Retracement</a></li></ul></div>
+      <div><h4>Learning</h4><ul class="foot-links"><li><a href="#">Curriculum</a></li><li><a href="#">Beginner Path</a></li><li><a href="#">Chart Setup</a></li><li><a href="#">Risk Calculator</a></li><li><a href="#">Q&amp;A FAQ</a></li></ul></div>
+      <div><h4>Community</h4><ul class="foot-links"><li><a href="#">YouTube</a></li><li><a href="#">Discord</a></li><li><a href="#">Live Streams</a></li><li><a href="#">Daily Watchlists</a></li><li><a href="#">1-on-1 Coaching</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy">⚠️ Educational purposes only — not financial advice. Always paper trade first. May 2026.</div>
+      <div class="social-row"><a class="soc-btn" href="#">𝕏</a><a class="soc-btn" href="#">▶</a><a class="soc-btn" href="#">in</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   GLOBAL FUNCTIONS (must be window-scoped so inline onclick handlers work)
+   ══════════════════════════════════════════ */
+
+/* ══ DOWNLOAD HTML ══ */
+window.downloadHTML=function(){
+  const fab=document.getElementById('dlFab'),lbl=document.getElementById('dlLabel');
+  if(!fab||!lbl)return;
+  lbl.textContent='Downloading…';
+  fab.style.background='linear-gradient(135deg,#089981,#26a69a)';
+  const html=document.documentElement.outerHTML;
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='emmanuel-trades-cinematic.html';
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+  setTimeout(()=>{
+    lbl.textContent='✓ Downloaded!';
+    setTimeout(()=>{lbl.textContent='Download HTML';fab.style.background='linear-gradient(135deg,#f0b429,#fcd34d)'},2600);
+  },400);
+};
+
+/* ══ TABS — open tab by event (button click) ══ */
+window.openTab=function(ev,id){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  const pane=document.getElementById(id);
+  if(pane)pane.classList.add('on');
+  if(ev&&ev.currentTarget)ev.currentTarget.classList.add('on');
+  triggerTabAnimations(id);
+};
+
+/* ══ TABS — programmatic open + scroll (used by nav, hero, CTA) ══ */
+window.goToTab=function(id){
+  // 1. Switch the active pane
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('on'));
+  const pane=document.getElementById(id);
+  if(!pane){console.warn('Tab pane not found:',id);return;}
+  pane.classList.add('on');
+  // 2. Switch the active tab button (find by onclick attribute matching the id)
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.classList.remove('on');
+    const onclickAttr=b.getAttribute('onclick')||'';
+    if(onclickAttr.indexOf("'"+id+"'")!==-1)b.classList.add('on');
+  });
+  // 3. Trigger any animations that fire on tab open
+  triggerTabAnimations(id);
+  // 4. Smooth scroll to the tab bar so user sees the new content
+  setTimeout(()=>{
+    const tabBar=document.getElementById('tabBar');
+    if(tabBar){
+      const navHeight=70;
+      const top=tabBar.getBoundingClientRect().top+window.pageYOffset-navHeight;
+      window.scrollTo({top:top,behavior:'smooth'});
+    }
+  },50);
+};
+
+/* ══ Helper — fire any per-tab progress/skill bar animations ══ */
+function triggerTabAnimations(id){
+  if(id==='curriculum'){
+    setTimeout(()=>{document.querySelectorAll('#curGrid .prog-fill').forEach(b=>b.classList.add('go'))},120);
+  }
+  if(id==='riskcalc'){
+    setTimeout(()=>{document.querySelectorAll('#skillList .sk-fill').forEach(b=>b.classList.add('go'))},120);
+  }
+}
+
+/* ══ NAV CLICK — handles top nav links (prevents default + closes mobile menu + goToTab) ══ */
+window.navClick=function(ev,id){
+  ev.preventDefault();
+  // close mobile menu if open
+  const navLinks=document.getElementById('navLinks'),burger=document.getElementById('hamburger');
+  if(navLinks)navLinks.classList.remove('open');
+  if(burger)burger.classList.remove('open');
+  goToTab(id);
+};
+
+/* ══ MOBILE HAMBURGER MENU ══ */
+window.toggleMobileMenu=function(){
+  const navLinks=document.getElementById('navLinks'),burger=document.getElementById('hamburger');
+  if(!navLinks||!burger)return;
+  navLinks.classList.toggle('open');
+  burger.classList.toggle('open');
+};
+
+/* ══ M18 STEP TOGGLE ══ */
+window.toggleStep=function(el,n){
+  el.classList.toggle('done');
+  el.querySelector('.step-num').textContent=el.classList.contains('done')?'✓':n;
+};
+
+/* ══ M25 ACCORDION ══ */
+window.toggleAcc=function(btn){
+  const item=btn.closest('.acc-item');
+  const was=item.classList.contains('open');
+  item.closest('.acc').querySelectorAll('.acc-item').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+};
+
+/* ══ M15 RISK CALCULATOR ══ */
+window.calcRisk=function(){
+  const acc=+document.getElementById('account').value,rp=+document.getElementById('riskPct').value,
+    en=+document.getElementById('entry').value,st=+document.getElementById('stop').value,tg=+document.getElementById('target').value;
+  const res=document.getElementById('calcResult');
+  if(!acc||!rp||!en||!st){res.innerHTML='<div class="alert a-gold mt-16" style="margin-bottom:0"><strong>⚠️</strong> Please fill in all required fields.</div>';return;}
+  const risk=acc*rp/100,dist=Math.abs(en-st),size=Math.floor(risk/dist),profit=tg?size*(tg-en):0,rr=tg?(tg-en)/dist:0;
+  const rrcol=rr>=2?'var(--green)':rr>=1.5?'var(--gold)':'var(--red)';
+  res.innerHTML=`<div class="res-box"><div class="res-grid">
+    <div><div class="res-lbl">Position Size</div><div class="res-num" style="color:var(--txt)">${size}</div><div class="res-sub">shares to trade</div></div>
+    <div><div class="res-lbl">Max Risk $</div><div class="res-num" style="color:var(--red)">-$${risk.toFixed(2)}</div><div class="res-sub">if stop is hit</div></div>
+    <div><div class="res-lbl">Profit @ Target</div><div class="res-num" style="color:var(--green)">+$${profit.toFixed(2)}</div><div class="res-sub">if ${tg||'?'} hit</div></div>
+    <div><div class="res-lbl">Risk : Reward</div><div class="res-num" style="color:${rrcol}">1:${rr.toFixed(2)}</div><div class="res-sub">${rr>=2?'✅ Excellent setup':rr>=1.5?'⚠️ Borderline — wait for better':'❌ Skip — below 1:2'}</div></div>
+  </div></div>`;
+};
+window.resetCalc=function(){
+  ['entry','stop','target'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('account').value=10000;
+  document.getElementById('riskPct').value=1;
+  document.getElementById('calcResult').innerHTML='';
+};
+
+/* ══════════════════════════════════════════
+   DOM-READY INITIALIZATION
+   ══════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',function(){
+
+/* ══ M01 CURSOR ══ */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(cur){cur.style.left=mx+'px';cur.style.top=my+'px'}});
+(function raf(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;if(ring){ring.style.left=rx+'px';ring.style.top=ry+'px'}requestAnimationFrame(raf)})();
+
+/* ══ M03 NAV + M30 SCROLL PROGRESS ══ */
+const nav=document.getElementById('nav'),prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  if(nav)nav.classList.toggle('sc',scrollY>50);
+  if(prog)prog.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';
+},{passive:true});
+
+/* ══ Click-outside to close mobile menu ══ */
+document.addEventListener('click',e=>{
+  const navLinks=document.getElementById('navLinks'),burger=document.getElementById('hamburger');
+  if(!navLinks||!burger)return;
+  if(navLinks.classList.contains('open')&&!navLinks.contains(e.target)&&!burger.contains(e.target)){
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+  }
+});
+
+/* ══ BENTO CARD GLOW ══ */
+['bc0','bc1','bc2','bc3'].forEach(id=>{
+  const c=document.getElementById(id);if(!c)return;
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+});
+
+/* ══ M28 SCROLL REVEAL ══ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+/* ══ PROGRESS / SKILL BARS ══ */
+const pIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.prog-fill,.sk-fill').forEach(b=>b.classList.add('go'));pIO.unobserve(e.target)}}),{threshold:.25});
+['curGrid','skillList'].forEach(id=>{const el=document.getElementById(id);if(el)pIO.observe(el)});
+
+/* ══ ANIMATED STAT COUNTERS ══ */
+const cIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,target=+el.dataset.count;
+  if(!target)return;
+  let start=0;const dur=1600;
+  const t=setInterval(()=>{start+=target/(dur/16);if(start>=target){el.textContent=target.toLocaleString()+(target===98?'%':'+');clearInterval(t)}else{el.textContent=Math.floor(start).toLocaleString()+(target===98?'%':'+')}},16);
+  cIO.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cIO.observe(el));
+
+/* ══ HERO SPARKLINE ══ */
+const sparks=[40,65,50,80,60,100];
+document.querySelectorAll('#spark1 span').forEach((s,i)=>{s.style.height=sparks[i]+'%'});
+
+/* ══════════════════════════════════════════
+   PRECISION OHLC CANDLE CHART RENDERER
+   ══════════════════════════════════════════ */
+function drawChart(svgId,cfg){
+  const el=document.getElementById(svgId);
+  if(!el){console.warn('Chart element not found:',svgId);return;}
+  const W=440,H=165,pad={t:16,r:50,b:34,l:4};
+  const cW=W-pad.l-pad.r,cH=H-pad.t-pad.b-22,vH=18,vY=pad.t+cH+4;
+  const {C,emas=[],levels=[],anns=[],vols=[]}=cfg;
+  const n=C.length,step=cW/n,bw=Math.max(4,step*.58)|0;
+  const allP=C.flatMap(c=>[c.h,c.l]);
+  const pr={lo:Math.min(...allP),hi:Math.max(...allP)};
+  const pad2=.07*(pr.hi-pr.lo);
+  const pLo=pr.lo-pad2,pHi=pr.hi+pad2;
+  const py=p=>pad.t+cH*(1-(p-pLo)/(pHi-pLo));
+  const cx=i=>pad.l+(i+.5)*step;
+  const maxV=vols.length?Math.max(...vols):1;
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px;display:block;width:100%">`;
+  s+=`<defs><linearGradient id="bgGrad${svgId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#06080e"/><stop offset="100%" stop-color="#050710"/></linearGradient></defs>`;
+  s+=`<rect width="${W}" height="${H}" fill="url(#bgGrad${svgId})"/>`;
+  // grid
+  for(let g=0;g<=4;g++){
+    const y=(pad.t+cH*g/4).toFixed(1),p=pHi-(pHi-pLo)*g/4;
+    s+=`<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>`;
+    s+=`<text x="${W-pad.r+3}" y="${(+y+3.5).toFixed(1)}" fill="#2a2c44" font-size="8.5" font-family="Inter,sans-serif">${p.toFixed(2)}</text>`;
+  }
+  // vol
+  if(vols.length){
+    C.forEach((c,i)=>{
+      const x=cx(i),bh=Math.max(2,(vols[i]/maxV)*vH),col=c.c>=c.o?'#089981':'#f23645';
+      s+=`<rect x="${(x-bw/2).toFixed(1)}" y="${(vY+vH-bh).toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" fill="${col}" opacity="0.38" rx="1"/>`;
+    });
+  }
+  // levels
+  levels.forEach(lv=>{
+    const y=py(lv.p).toFixed(1);
+    s+=`<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="${lv.c}" stroke-width="${lv.w||1.2}" stroke-dasharray="${lv.solid?'none':'5,4'}" opacity="0.75"/>`;
+    if(lv.label)s+=`<text x="${W-pad.r+3}" y="${(+y+3.5).toFixed(1)}" fill="${lv.c}" font-size="8.5" font-weight="700" font-family="Inter,sans-serif">${lv.label}</text>`;
+  });
+  // emas
+  emas.forEach(ema=>{
+    const pts=ema.v.map((v,i)=>`${i===0?'M':'L'}${cx(i).toFixed(1)} ${py(v).toFixed(1)}`).join(' ');
+    s+=`<path d="${pts}" stroke="${ema.c}" stroke-width="1.6" fill="none" opacity="0.9" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const lx=W-pad.r+3,ly=py(ema.v[ema.v.length-1]);
+    s+=`<text x="${lx}" y="${(ly+3.5).toFixed(1)}" fill="${ema.c}" font-size="8" font-weight="700" font-family="Inter,sans-serif">${ema.label}</text>`;
+  });
+  // candles (OHLC)
+  C.forEach((c,i)=>{
+    const x=cx(i),bull=c.c>=c.o,col=bull?'#089981':'#f23645',
+      yH=py(c.h),yL=py(c.l),yO=py(c.o),yC=py(c.c),
+      yTop=Math.min(yO,yC),yBot=Math.max(yO,yC),bH=Math.max(2,yBot-yTop);
+    // upper wick
+    if(yH<yTop)s+=`<line x1="${x.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yTop.toFixed(1)}" stroke="${col}" stroke-width="1.4" stroke-linecap="round"/>`;
+    // lower wick
+    if(yL>yBot)s+=`<line x1="${x.toFixed(1)}" y1="${yBot.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1.4" stroke-linecap="round"/>`;
+    // body
+    const bodyFill=bull?col:'#f23645',bodyOpacity=bull?1:0.9;
+    s+=`<rect x="${(x-bw/2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw}" height="${bH.toFixed(1)}" fill="${bodyFill}" opacity="${bodyOpacity}" rx="1.5"/>`;
+    if(!bull)s+=`<rect x="${(x-bw/2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw}" height="${bH.toFixed(1)}" fill="none" stroke="${col}" stroke-width=".8" rx="1.5" opacity=".5"/>`;
+  });
+  // annotations
+  anns.forEach(a=>{
+    const x=cx(a.i),baseY=py(a.p),above=a.above!==false,col=a.c||'#f0b429';
+    const ancY=above?baseY-5:baseY+5,txtY=above?ancY-18:ancY+18;
+    const tw=a.t.length*5.4+14;
+    s+=`<rect x="${(x-tw/2).toFixed(1)}" y="${(txtY-11).toFixed(1)}" width="${tw.toFixed(1)}" height="14" rx="3" fill="${col}" opacity="0.13"/>`;
+    s+=`<text x="${x.toFixed(1)}" y="${txtY.toFixed(1)}" text-anchor="middle" fill="${col}" font-size="9.5" font-weight="700" font-family="Inter,sans-serif">${a.t}</text>`;
+    if(Math.abs(txtY-ancY)>4)s+=`<line x1="${x.toFixed(1)}" y1="${(above?txtY+2:txtY-13).toFixed(1)}" x2="${x.toFixed(1)}" y2="${ancY.toFixed(1)}" stroke="${col}" stroke-width="1.1" opacity="0.5" stroke-dasharray="2,2"/>`;
+  });
+  s+=`</svg>`;
+  el.outerHTML=s;
+}
+
+/* ── CHART DATA ── */
+// 1. BREAKOUT — tight consolidation then strong candle above resistance
+drawChart('c-breakout',{
+  C:[{o:100.8,h:101.5,l:100.5,c:101.2},{o:101.2,h:101.6,l:100.8,c:101.0},{o:101.0,h:101.7,l:100.7,c:101.5},
+     {o:101.5,h:101.8,l:101.1,c:101.3},{o:101.3,h:101.9,l:101.0,c:101.7},{o:101.7,h:102.0,l:101.4,c:101.4},
+     {o:101.4,h:101.8,l:101.1,c:101.6},{o:101.6,h:104.9,l:101.4,c:104.6},{o:104.6,h:105.5,l:104.3,c:105.2},{o:105.2,h:106.1,l:105.0,c:105.8}],
+  levels:[{p:101.95,c:'#f0b429',label:'Resist'},{p:100.95,c:'rgba(255,255,255,0.06)',solid:true}],
+  vols:[.26,.22,.28,.24,.3,.24,.32,1.0,.74,.6],
+  anns:[{i:7,p:105.2,above:true,t:'▲ BREAKOUT',c:'#089981'},{i:7,p:101.3,above:false,t:'Stop Loss',c:'#f23645'}]
+});
+// 2. PULLBACK — uptrend, 21 EMA retest, reversal
+drawChart('c-pullback',{
+  C:[{o:98.5,h:100.3,l:98.2,c:100.0},{o:100.0,h:101.8,l:99.7,c:101.5},{o:101.5,h:103.2,l:101.2,c:103.0},
+     {o:103.0,h:103.6,l:102.7,c:103.2},{o:103.2,h:103.4,l:101.8,c:102.0},{o:102.0,h:102.3,l:101.2,c:101.5},
+     {o:101.5,h:101.8,l:101.0,c:101.2},{o:101.2,h:104.0,l:101.0,c:103.7},{o:103.7,h:104.9,l:103.4,c:104.6},{o:104.6,h:105.4,l:104.3,c:105.1}],
+  emas:[{v:[99.1,99.8,100.8,101.5,102.0,101.8,101.5,101.3,101.9,102.7],c:'#5b8dee',label:'21E'}],
+  vols:[.4,.52,.6,.5,.38,.3,.26,.88,.7,.62],
+  anns:[{i:6,p:100.6,above:false,t:'21 EMA Touch',c:'#5b8dee'},{i:7,p:104.3,above:true,t:'▲ Entry',c:'#089981'}]
+});
+// 3. 1-2-3 REVERSAL — clear 3 swings
+drawChart('c-123',{
+  C:[{o:107.5,h:107.9,l:105.5,c:105.8},{o:105.8,h:106.2,l:103.5,c:103.8},{o:103.8,h:104.1,l:101.2,c:101.5},
+     {o:101.5,h:102.0,l:101.3,c:101.8},{o:101.8,h:103.8,l:101.6,c:103.5},{o:103.5,h:105.3,l:103.2,c:105.0},
+     {o:105.0,h:105.3,l:103.3,c:103.5},{o:103.5,h:103.7,l:102.5,c:102.7},{o:102.7,h:103.0,l:102.4,c:102.8},
+     {o:102.8,h:106.5,l:102.6,c:106.1},{o:106.1,h:107.0,l:105.8,c:106.7}],
+  levels:[{p:105.2,c:'#5b8dee',label:'P2',w:1.2},{p:101.3,c:'#f23645',label:'P1'},{p:102.6,c:'#f0b429',label:'P3'}],
+  vols:[.55,.62,.72,.28,.38,.52,.36,.3,.28,1.0,.7],
+  anns:[{i:2,p:100.7,above:false,t:'① Pt1 Low',c:'#f23645'},{i:5,p:105.6,above:true,t:'② Pt2 High',c:'#5b8dee'},{i:7,p:102.1,above:false,t:'③ Pt3 HL',c:'#f0b429'},{i:9,p:106.8,above:true,t:'▲ BUY!',c:'#089981'}]
+});
+// 4. GAP & GO — yesterday close, gap zone, open, base, go
+drawChart('c-gap',{
+  C:[{o:98.2,h:98.9,l:97.9,c:98.6},{o:98.6,h:99.2,l:98.3,c:99.0},{o:99.0,h:99.5,l:98.7,c:99.3},
+     {o:102.8,h:104.5,l:102.5,c:104.1},{o:104.1,h:104.4,l:102.8,c:103.0},{o:103.0,h:103.3,l:102.5,c:102.7},
+     {o:102.7,h:105.8,l:102.5,c:105.5},{o:105.5,h:106.4,l:105.3,c:106.1},{o:106.1,h:106.9,l:105.8,c:106.6}],
+  levels:[{p:99.4,c:'#f0b429',label:'P.Close',w:1.2},{p:102.4,c:'rgba(167,139,250,0.65)',label:'GapLow'}],
+  vols:[.28,.3,.28,1.0,.55,.42,.9,.72,.6],
+  anns:[{i:2,p:98.9,above:true,t:'Prev Close',c:'#9090a8'},{i:3,p:104.8,above:true,t:'⬆ GAP OPEN',c:'#f0b429'},{i:6,p:106.1,above:true,t:'▲ GO!',c:'#089981'}]
+});
+// 5. DOUBLE TOP — two equal peaks with neckline breakdown
+drawChart('c-dtop',{
+  C:[{o:98.8,h:99.5,l:98.5,c:99.3},{o:99.3,h:100.8,l:99.0,c:100.6},{o:100.6,h:102.5,l:100.4,c:102.2},
+     {o:102.2,h:103.3,l:102.0,c:103.0},{o:103.0,h:103.4,l:101.5,c:101.7},{o:101.7,h:102.1,l:100.8,c:101.4},
+     {o:101.4,h:101.8,l:101.0,c:101.6},{o:101.6,h:102.1,l:101.3,c:101.9},{o:101.9,h:103.3,l:101.7,c:103.0},
+     {o:103.0,h:103.4,l:102.1,c:102.3},{o:102.3,h:102.5,l:101.0,c:101.1},{o:101.1,h:101.2,l:99.3,c:99.5}],
+  levels:[{p:103.35,c:'#f23645',label:'Resist',w:1.3},{p:101.0,c:'#f0b429',label:'Neck'}],
+  vols:[.35,.48,.58,.62,.52,.36,.3,.42,.56,.64,.78,.94],
+  anns:[{i:3,p:103.7,above:true,t:'TOP 1',c:'#f23645'},{i:8,p:103.7,above:true,t:'TOP 2',c:'#f23645'},{i:11,p:98.9,above:false,t:'▼ SHORT',c:'#f23645'}]
+});
+// 6. SCALP — 1-min chart, 9/21 EMA cross, VWAP, quick move
+drawChart('c-scalp',{
+  C:[{o:100.5,h:100.8,l:100.2,c:100.3},{o:100.3,h:100.6,l:100.0,c:100.1},{o:100.1,h:100.4,l:99.8,c:99.9},
+     {o:99.9,h:100.5,l:99.8,c:100.4},{o:100.4,h:100.8,l:100.3,c:100.7},{o:100.7,h:101.0,l:100.5,c:100.9},
+     {o:100.9,h:101.3,l:100.7,c:101.1},{o:101.1,h:101.4,l:100.8,c:100.9},{o:100.9,h:101.1,l:100.5,c:100.6},{o:100.6,h:100.7,l:100.2,c:100.3}],
+  emas:[
+    {v:[100.62,100.52,100.4,100.3,100.32,100.45,100.62,100.78,100.82,100.72],c:'#fbbf24',label:'9E'},
+    {v:[100.72,100.65,100.55,100.46,100.44,100.5,100.58,100.68,100.72,100.7],c:'#5b8dee',label:'21E'},
+    {v:[100.28,100.28,100.28,100.3,100.34,100.38,100.44,100.52,100.55,100.55],c:'#a78bfa',label:'VWP'}
+  ],
+  vols:[.38,.32,.28,.52,.74,.62,.56,.68,.42,.34],
+  anns:[{i:4,p:101.05,above:true,t:'▲ BUY Cross',c:'#089981'},{i:7,p:100.55,above:false,t:'▼ SELL Exit',c:'#f23645'}]
+});
+// 7. SHORT RETRACEMENT — downtrend, bounce to falling 21 EMA, short entry
+drawChart('c-short',{
+  C:[{o:106.0,h:106.4,l:104.2,c:104.5},{o:104.5,h:104.9,l:102.8,c:103.0},{o:103.0,h:103.4,l:101.5,c:101.8},
+     {o:101.8,h:102.2,l:101.5,c:102.0},{o:102.0,h:103.0,l:101.8,c:102.8},{o:102.8,h:103.8,l:102.6,c:103.5},
+     {o:103.5,h:103.8,l:102.0,c:102.2},{o:102.2,h:102.5,l:100.8,c:101.0},{o:101.0,h:101.2,l:99.6,c:99.8},{o:99.8,h:100.0,l:98.4,c:98.6}],
+  emas:[{v:[107.0,106.3,105.5,104.8,104.2,103.8,103.8,103.0,102.4,101.8],c:'#5b8dee',label:'21E'}],
+  vols:[.52,.6,.68,.28,.38,.46,.9,.74,.82,.76],
+  anns:[{i:5,p:104.1,above:true,t:'EMA Reject',c:'#5b8dee'},{i:6,p:101.6,above:false,t:'▼ SHORT Entry',c:'#f23645'}]
+});
+
+/* ══ PLOTLY DARK CHARTS ══ */
+const DARK={plot_bgcolor:'rgba(0,0,0,0)',paper_bgcolor:'rgba(0,0,0,0)',font:{family:'Outfit,sans-serif',color:'#3e4260',size:11},margin:{t:8,b:65,l:44,r:10},height:290};
+const mods=[{n:'Foundations',v:7},{n:'Price Action',v:9},{n:'Trends',v:9},{n:'Moving Avg',v:10},{n:'MTF',v:8},{n:'S/R',v:9},{n:'Volume',v:8},{n:'Breakouts',v:10},{n:'Pullbacks',v:9},{n:'Reversals',v:8},{n:'Risk Mgmt',v:10},{n:'Trade Mgmt',v:9},{n:'Psychology',v:10}];
+Plotly.newPlot('modChart',[{
+  x:mods.map(m=>m.n),y:mods.map(m=>m.v),type:'bar',
+  marker:{color:mods.map(m=>m.v===10?'#f0b429':m.v>=9?'#089981':'#5b8dee'),opacity:.88,line:{width:0}},
+  hovertemplate:'<b>%{x}</b><br>%{y}/10<extra></extra>',
+}],{...DARK,
+  xaxis:{...DARK.xaxis,gridcolor:'rgba(255,255,255,0.04)',tickfont:{color:'#3e4260',size:9.5},tickangle:-30,linecolor:'#1a1c2e'},
+  yaxis:{gridcolor:'rgba(255,255,255,0.04)',tickfont:{color:'#3e4260'},linecolor:'#1a1c2e',range:[0,11]},
+  bargap:.35
+},{responsive:true,displayModeBar:false});
+
+Plotly.newPlot('riskChart',[{
+  labels:['Risk/Trade (1%)','Safe Capital (96%)','Daily Cap Buffer (3%)'],
+  values:[1,96,3],type:'pie',
+  marker:{colors:['#f23645','#0d1a2e','#f0b429'],line:{color:'#0c0e1c',width:2}},
+  textfont:{family:'Outfit,sans-serif',size:11,color:'#e2e4f0'},
+  hoverinfo:'label+percent',textposition:'inside',hole:.35,
+}],{
+  plot_bgcolor:'rgba(0,0,0,0)',paper_bgcolor:'rgba(0,0,0,0)',
+  font:{family:'Outfit,sans-serif',color:'#3e4260',size:11},
+  margin:{t:8,b:8,l:8,r:8},height:290,
+  legend:{font:{color:'#9090a8',size:10}},
+  annotations:[{text:'1%<br>Rule',x:.5,y:.5,font:{size:13,color:'#f0b429',family:'Outfit,sans-serif',weight:700},showarrow:false}]
+},{responsive:true,displayModeBar:false});
+
+}); /* ══ END DOMContentLoaded ══ */
+</script>
+</body>
+</html>
